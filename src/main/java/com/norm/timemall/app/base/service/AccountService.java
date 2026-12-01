@@ -1,6 +1,7 @@
 package com.norm.timemall.app.base.service;
 
 import com.norm.timemall.app.base.entity.Account;
+import com.norm.timemall.app.base.entity.CoreUserInfo;
 import com.norm.timemall.app.base.mo.Brand;
 import com.norm.timemall.app.base.pojo.FetchWechatUserInfoBO;
 import com.norm.timemall.app.base.security.CustomizeUser;
@@ -34,4 +35,8 @@ public interface AccountService {
     void topUpElectricity(String targetBrandId, int points);
 
     void deductElectricity(String targetBrandId, int points);
+
+    UserDetails loadUserByUid(String accountUid);
+
+    CoreUserInfo loadUserInfoByUid(String userId);
 }

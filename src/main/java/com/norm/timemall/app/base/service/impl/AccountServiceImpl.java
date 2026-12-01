@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.norm.timemall.app.base.config.OperatorConfig;
+import com.norm.timemall.app.base.entity.CoreUserInfo;
 import com.norm.timemall.app.base.enums.*;
 import com.norm.timemall.app.base.exception.ErrorCodeException;
 import com.norm.timemall.app.base.exception.QuickMessageException;
@@ -217,6 +218,26 @@ public class AccountServiceImpl implements AccountService {
     }
 
     @Override
+    public UserDetails loadUserByUid(String accountUid) {
+        CoreUserInfo coreUserInfo = customerMapper.selectUserInfoByUserId(accountUid);
+        List<GrantedAuthority> authorities = new ArrayList<>();
+        authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
+
+        return new CustomizeUser(
+                coreUserInfo.getUserId(),
+                coreUserInfo.getUsername(),
+                coreUserInfo.getPassword(),
+                coreUserInfo.getBrandId(),
+                authorities
+        );
+    }
+
+    @Override
+    public CoreUserInfo loadUserInfoByUid(String userId) {
+        return customerMapper.selectUserInfoByUserId(userId);
+    }
+
+    @Override
     public void doUniSignUp(String emailOrPhone, String password) {
         boolean isMobile = Validator.isMobile(emailOrPhone);
         boolean isEmail = Validator.isEmail(emailOrPhone);
@@ -277,6 +298,8 @@ public class AccountServiceImpl implements AccountService {
         brand.setModifiedAt(new Date());
         baseBrandMapper.updateById(brand);
     }
+
+
 
     private void newBrandWhenUserRegister(String userId,String brandName){
         Brand brand = new Brand();

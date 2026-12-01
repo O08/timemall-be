@@ -75,6 +75,8 @@ public class WebSecurityConfig {
     @Autowired
     private StringRedisTemplate redisTemplate;
 
+    @Autowired
+    private BotTempTokenManager botTempTokenManager;
 
 
 
@@ -90,6 +92,8 @@ public class WebSecurityConfig {
                 .cors(AbstractHttpConfigurer::disable)
                 .addFilterBefore(new AiApiKeyFilter(aiSecurityProperties), UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(new PatAuthenticationFilter(patAuthenticationProvider()), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(
+                        new BotTempTokenAuthenticationFilter(botTempTokenAuthenticationProvider()),UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(authorizeHttpRequests -> {
 
                     authorizeHttpRequests.requestMatchers("/api/v1/web_mall/**",
@@ -118,11 +122,12 @@ public class WebSecurityConfig {
                         // 如果发现是 PAT Token，直接沉默
                         .bearerTokenResolver(request -> {
                             String header = request.getHeader("Authorization");
-
-                            // 如果是 PAT 访问，直接返回 null，沉默，防止走Oauth2
-                            if (header != null && header.startsWith("Bearer BV_PAT_")) {
+                            // 发现 PAT 或 BOT_TEMP_TOKEN 时直接返回 null 沉默，不走 OAuth2 JWT 校验
+                            if (header != null && (header.startsWith("Bearer BV_PAT_")
+                                    || header.startsWith("Bearer " + BotTempTokenManager.TOKEN_PREFIX))) {
                                 return null;
                             }
+
 
                             //  其余所有情况（包括标准的 JWT），直接交给 Spring Security 原生的解析器去处理，不破坏原有的 OAuth2 功能！
                             return defaultResolver.resolve(request);
@@ -161,6 +166,12 @@ public class WebSecurityConfig {
     @Bean
     public WechatQrAuthenticationProvider wechatQrAuthenticationProvider() {
         return new WechatQrAuthenticationProvider();
+    }
+
+    // 通过Bean 注入，去掉@compoenent 注解
+    @Bean
+    public BotTempTokenAuthenticationProvider botTempTokenAuthenticationProvider() {
+        return new BotTempTokenAuthenticationProvider(botTempTokenManager);
     }
 
     @Bean

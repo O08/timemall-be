@@ -13,10 +13,8 @@ import org.springframework.security.authentication.InternalAuthenticationService
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.stereotype.Component;
 
 @Slf4j
-@Component
 public class PhoneOrEmailAuthenticationProvider implements AuthenticationProvider {
 
 
