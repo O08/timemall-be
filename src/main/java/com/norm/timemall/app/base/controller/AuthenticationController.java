@@ -240,25 +240,23 @@ public class AuthenticationController {
 
     }
     @PostMapping("/api/v1/web_mall/oauth/token")
-    public Map<String, Object> exchangeToken(@RequestParam String code) {
-        // 1. 从数据库找人
-        String userId  = tokenAuthenticationHandler.findUserIdByJwtCode(code);
-        if (userId == null) {
-            throw new QuickMessageException("code invalid or expired");
-        }
+    public Map<String, Object> exchangeToken(
+            @RequestParam(name = "grant_type", defaultValue = "authorization_code") String grantType,
+            @RequestParam(required = false) String code,
+            @RequestParam(name = "refresh_token", required = false) String refreshToken) {
 
-        // 2. 阅后即焚
-        tokenAuthenticationHandler.removeJwtCode(code);
-
-        // 3. 签发 JWT (给 AI 平台)
+        String userId = tokenAuthenticationHandler.consumeCredential(grantType, code, refreshToken);
         String accessToken = tokenAuthenticationHandler.createOauthToken(userId);
+        String newRefreshToken = tokenAuthenticationHandler.createRefreshToken(userId);
 
         return Map.of(
                 "access_token", accessToken,
+                "refresh_token",newRefreshToken,
                 "token_type", "Bearer",
                 "expires_in", 86400
         );
     }
+
 
 
 }
