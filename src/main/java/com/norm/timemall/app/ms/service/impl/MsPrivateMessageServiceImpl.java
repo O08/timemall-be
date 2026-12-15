@@ -27,6 +27,7 @@ import com.norm.timemall.app.ms.helper.SseHelper;
 import com.norm.timemall.app.ms.mapper.MsPrivateMsgMapper;
 import com.norm.timemall.app.ms.mapper.MsPrivateRelMapper;
 import com.norm.timemall.app.ms.service.MsPrivateMessageService;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -286,7 +287,7 @@ public class MsPrivateMessageServiceImpl implements MsPrivateMessageService {
         String latestContent;
         switch (msgType){
             case TEXT:
-                latestContent=remark;
+                latestContent= StringUtils.left(remark, 50);
                 break;
             case IMAGE:
                 latestContent="[图片]";
