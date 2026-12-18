@@ -77,7 +77,7 @@ public class SellerDashboard extends Model<SellerDashboard> implements Serializa
      */
     private BigDecimal planEarningsFromRepeatBuyers;
     /**
-     * 复购收入-特约
+     * 复购收入-技能商品
      */
     private BigDecimal cellEarningsFromRepeatBuyers;
     /**
@@ -89,7 +89,7 @@ public class SellerDashboard extends Model<SellerDashboard> implements Serializa
      */
     private Long planRepeatBuyers;
     /**
-     * 回头客-特约
+     * 回头客-技能商品
      */
     private Long cellRepeatBuyers;
     /**
@@ -101,7 +101,7 @@ public class SellerDashboard extends Model<SellerDashboard> implements Serializa
      */
     private Long planTotalBuyers;
     /**
-     * 客户数量-特约
+     * 客户数量-技能商品
      */
     private Long cellTotalBuyers;
     /**

@@ -3,7 +3,7 @@ package com.norm.timemall.app.base.enums;
 public enum IndDataLayerIndicesEventEnum {
     IMPRESSIONS("impressions","曝光"),
     CLICKS("clicks","点击"),
-    APPOINTMENTS("appointments","特约预约"),
+    APPOINTMENTS("appointments","技能预约"),
     PURCHASES("purchases","单品购买")
     ;
     private String mark;

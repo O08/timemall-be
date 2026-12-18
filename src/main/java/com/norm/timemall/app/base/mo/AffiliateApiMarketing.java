@@ -46,7 +46,7 @@ public class AffiliateApiMarketing extends Model<AffiliateApiMarketing> implemen
      */
     private String outreachChannelId;
     /**
-     * 特约销量
+     * 技能商品销量
      */
     private Integer cellSaleVolume;
     /**

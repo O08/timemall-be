@@ -46,7 +46,7 @@ public class AffiliateLinkMarketing extends Model<AffiliateLinkMarketing> implem
      */
     private String outreachChannelId;
     /**
-     * 特约销量
+     * 技能商品销量
      */
     private Integer cellSaleVolume;
     /**

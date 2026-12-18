@@ -30,7 +30,7 @@ public class AffiliateOrder extends Model<AffiliateOrder> implements Serializabl
     @TableId
 	private String id;
     /**
-     * 佣金订单类型：特约、单品
+     * 佣金订单类型：技能商品、单品
      */
     private String orderType;
     /**

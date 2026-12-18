@@ -82,7 +82,7 @@ public class AffiliateProductInd extends Model<AffiliateProductInd> implements S
      */
     private Integer views;
     /**
-     * 特约销量
+     * 技能商品销量
      */
     private Integer cellSaleVolume;
     /**

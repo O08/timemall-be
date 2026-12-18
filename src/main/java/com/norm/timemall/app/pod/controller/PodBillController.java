@@ -55,7 +55,7 @@ public class PodBillController {
     }
 
     /**
-     * 特约账单支付
+     * 技能商品账单支付
      * @param billId
      * @return
      */

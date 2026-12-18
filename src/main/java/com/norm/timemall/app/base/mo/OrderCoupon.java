@@ -39,11 +39,11 @@ public class OrderCoupon extends Model<OrderCoupon> implements Serializable {
      */
     private String consumerBrandId;
     /**
-     * 特约id
+     * 技能商品id
      */
     private String cellId;
     /**
-     * 订单类型：特约、单品
+     * 订单类型：技能商品、单品
      */
     private String orderType;
     /**

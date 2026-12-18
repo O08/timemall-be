@@ -42,7 +42,7 @@ public class AffiliateHotProduct extends Model<AffiliateHotProduct> implements S
      */
     private String cellId;
     /**
-     * 特约销量
+     * 技能商品销量
      */
     private Integer cellSaleVolume;
     /**

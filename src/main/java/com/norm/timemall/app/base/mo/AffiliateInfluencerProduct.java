@@ -58,7 +58,7 @@ public class AffiliateInfluencerProduct extends Model<AffiliateInfluencerProduct
      */
     private Integer views;
     /**
-     * 特约销量
+     * 技能商品销量
      */
     private Integer cellSaleVolume;
     /**
